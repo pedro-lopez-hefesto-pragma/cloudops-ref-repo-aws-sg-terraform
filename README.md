@@ -223,9 +223,10 @@ regla de entrada de cada grupo, por lo que un grupo sin reglas de entrada simple
 #### `revoke_rules_on_delete` (opcional)
 
 Argumento opcional por security group (`bool`, default `null`). Si no se define, el módulo no lo envía y se aplica el
-valor por defecto del provider (`false`), por lo que el plan de quien no lo usa no cambia. Si se define, se transmite
-tal cual al `aws_security_group`: con `true`, el provider revoca todas las reglas del grupo antes de eliminarlo (útil
-cuando otros grupos referencian a este y bloquean su borrado).
+valor por defecto del provider (`false`), por lo que el plan de quien no lo usa no cambia. Si se define, se transmite tal cual al `aws_security_group`. Con `true`, al eliminar el grupo (incluido un reemplazo) el
+provider revoca primero sus reglas **y también las reglas de otros security groups que lo referencian** (si el borrado falla por
+`DependencyViolation`, las busca en toda la cuenta y región). Es útil para dependencias cíclicas, pero puede modificar grupos
+gestionados fuera de este módulo: úselo solo si entiende ese efecto.
 
 ### Valores de Salida
 
