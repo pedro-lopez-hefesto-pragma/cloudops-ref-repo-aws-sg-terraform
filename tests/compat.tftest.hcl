@@ -1,4 +1,4 @@
-# Retrocompatibilidad: con una configuración con reglas de entrada
+# Retrocompatibilidad: con una configuración que NO usa `revoke_rules_on_delete` y con reglas de entrada
 # (el único caso soportado por v1.0.2), el módulo produce los mismos nombres físicos, claves de for_each
 # y atributos que en v1.0.2. Los valores esperados son literales calculados a partir del código de v1.0.2.
 # Requiere Terraform >= 1.7 (mock_provider).
@@ -157,6 +157,19 @@ run "nombres_claves_y_atributos_sin_cambios" {
   assert {
     condition     = join(",", sort(keys(output.sg_ids))) == "alb,app"
     error_message = "Las claves del output sg_ids cambiaron."
+  }
+}
+
+run "revoke_rules_on_delete_sin_definir_no_se_envia" {
+  command = plan
+
+  providers = {
+    aws.project = aws.project
+  }
+
+  assert {
+    condition     = aws_security_group.sg["alb"].revoke_rules_on_delete == null && aws_security_group.sg["app"].revoke_rules_on_delete == null
+    error_message = "Sin definir la opción, revoke_rules_on_delete debe quedar sin valor (default del provider)."
   }
 }
 

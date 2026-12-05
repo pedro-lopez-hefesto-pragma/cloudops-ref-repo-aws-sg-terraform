@@ -184,6 +184,7 @@ sg_config = {
     service         = "alb"
     application     = "web"
     additional_tags = { Owner = "Team1" }
+    revoke_rules_on_delete = false   # Opcional. Default: null (valor por defecto del provider)
     
     ingress = [
       {
@@ -218,6 +219,13 @@ sg_config = {
 
 `ingress = []` es válido (por ejemplo, un grupo solo de salida). La validación del protocolo solo evalúa la primera
 regla de entrada de cada grupo, por lo que un grupo sin reglas de entrada simplemente no se valida.
+
+#### `revoke_rules_on_delete` (opcional)
+
+Argumento opcional por security group (`bool`, default `null`). Si no se define, el módulo no lo envía y se aplica el
+valor por defecto del provider (`false`), por lo que el plan de quien no lo usa no cambia. Si se define, se transmite
+tal cual al `aws_security_group`: con `true`, el provider revoca todas las reglas del grupo antes de eliminarlo (útil
+cuando otros grupos referencian a este y bloquean su borrado).
 
 ### Valores de Salida
 

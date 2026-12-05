@@ -41,6 +41,7 @@ variable "sg_config" {
     description     = string                      # Descripción del grupo de seguridad
     vpc_id          = string                      # ID de la VPC donde se creará el grupo de seguridad
     additional_tags = optional(map(string), {})   # Etiquetas específicas para este grupo de seguridad
+    revoke_rules_on_delete = optional(bool)       # Revocar las reglas antes de eliminar el grupo. Default: null (valor por defecto del provider, false)
     ingress         = list(object({
       from_port       = number                    # Puerto de inicio para el rango
       to_port         = number                    # Puerto final para el rango
