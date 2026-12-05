@@ -219,33 +219,6 @@ sg_config = {
 `ingress = []` es válido (por ejemplo, un grupo solo de salida). La validación del protocolo solo evalúa la primera
 regla de entrada de cada grupo, por lo que un grupo sin reglas de entrada simplemente no se valida.
 
-#### Adopción de security groups existentes
-
-Las reglas se gestionan como recursos `aws_security_group_rule` independientes (no como bloques inline del
-`aws_security_group`), de modo que el módulo no es autoritativo sobre las reglas del grupo. Para adoptar un grupo
-que ya existe con reglas inline:
-
-1. Importar el grupo en `module.<nombre>.aws_security_group.sg["<clave>"]` (con la clave de `sg_config`). El módulo no
-   declara bloques `ingress`/`egress` en el grupo; en el provider esos atributos son opcionales y computados, por lo que
-   las reglas existentes no se tocan por omitir los bloques.
-2. Importar cada regla existente en `aws_security_group_rule.ingress_rules["<clave>_ingress_<n>"]` o
-   `aws_security_group_rule.egress_rules["<clave>_egress_<n>"]` (`<n>` es la posición en las listas `ingress`/`egress`),
-   con el formato de ID del provider `<sg-id>_<ingress|egress>_<protocolo>_<from_port>_<to_port>_<origen/destino>`
-   (por ejemplo `sg-0123456789abcdef0_egress_tcp_443_443_10.0.0.0/16`; para todos los protocolos el provider usa `all`). Si no se
-   importa una regla que el módulo declara, `apply` intenta crearla y AWS responde `InvalidPermission.Duplicate`.
-
-```hcl
-import {
-  to = module.security_groups.aws_security_group_rule.egress_rules["egress-only_egress_0"]
-  id = "sg-0123456789abcdef0_egress_tcp_443_443_10.0.0.0/16"
-}
-```
-
-Los bloques `import` dentro de módulos requieren Terraform >= 1.7; con versiones anteriores usar `terraform import`.
-Se recomienda revisar el plan antes de aplicar: una regla que exista en AWS y no esté declarada en `sg_config`
-no se elimina (el módulo no es autoritativo), y una regla declarada con atributos distintos a los de AWS se crea como
-regla nueva.
-
 ### Valores de Salida
 
 | Name | Description |

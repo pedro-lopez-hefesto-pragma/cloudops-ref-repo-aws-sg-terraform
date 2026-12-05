@@ -14,7 +14,7 @@ y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.h
   (solo la primera regla de entrada)
 
 ### 📚 Documentación
-- **README**: secciones sobre grupos sin reglas de entrada y sobre cómo adoptar grupos existentes (importación de reglas)
+- **README**: sección sobre grupos sin reglas de entrada
 
 ### 🧪 Tests
 - Nuevos `tests/compat.tftest.hcl` y `tests/empty_ingress.tftest.hcl` (`terraform test` con `mock_provider`, sin AWS)
