@@ -214,6 +214,8 @@ sg_config = {
 }
 ```
 
+> **Nota:** `ingress` y `egress` aceptan listas vacías (`ingress = []`), útil para SGs que solo definen egress (p. ej. lambdas que acceden a RDS).
+
 ### Valores de Salida
 
 | Name | Description |
